@@ -1,0 +1,10 @@
+{
+  "name": "hydrooj-plugin-solution-votes",
+  "version": "1.0.0",
+  "description": "HydroOJ 题解赞/倒赞列表：查看某条题解的好评与差评用户",
+  "main": "index.ts",
+  "license": "MIT",
+  "peerDependencies": {
+    "hydrooj": "^5.0.0"
+  }
+}

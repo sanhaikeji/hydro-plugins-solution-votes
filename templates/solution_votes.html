@@ -1,0 +1,67 @@
+{% set page_name = "problem_solution" %}
+{% import "components/nothing.html" as nothing with context %}
+{% extends "layout/basic.html" %}
+{% block content %}
+<div class="row" data-sticky-parent>
+  <div class="medium-9 columns">
+    <div class="section">
+      <div class="section__header">
+        <h1 class="section__title">{{ _('题解投票明细') }}</h1>
+      </div>
+      <div class="section__body typo">
+        <p>
+          <strong>{{ pdoc.title }}</strong>
+          （{{ pdoc.pid|default(pdoc.docId) }}）
+          · {{ _('题解作者') }}：{{ user.render_inline(author)|safe }}
+          · {{ _('当前得分') }}：{{ voteTotal }}
+        </p>
+      </div>
+    </div>
+    <div class="row">
+      <div class="medium-6 columns">
+        <div class="section">
+          <div class="section__header">
+            <h2 class="section__title">{{ _('好评 ({0})').format(upuids|length) }}</h2>
+          </div>
+          <div class="section__body">
+            {% if upuids|length %}
+            <ul class="menu">
+              {% for uid in upuids %}
+              <li class="menu__item">{{ user.render_inline(udict[uid])|safe }}</li>
+              {% endfor %}
+            </ul>
+            {% else %}
+            {{ nothing.render('暂无好评') }}
+            {% endif %}
+          </div>
+        </div>
+      </div>
+      <div class="medium-6 columns">
+        <div class="section">
+          <div class="section__header">
+            <h2 class="section__title">{{ _('差评 ({0})').format(downuids|length) }}</h2>
+          </div>
+          <div class="section__body">
+            {% if downuids|length %}
+            <ul class="menu">
+              {% for uid in downuids %}
+              <li class="menu__item">{{ user.render_inline(udict[uid])|safe }}</li>
+              {% endfor %}
+            </ul>
+            {% else %}
+            {{ nothing.render('暂无差评') }}
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="section">
+      <a class="menu__link" href="{{ url('problem_solution_detail', pid=pdoc.pid|default(pdoc.docId), sid=psdoc.docId) }}">{{ _('返回题解') }}</a>
+    </div>
+  </div>
+  <div class="medium-3 columns">
+    {% set owner_udoc = udict[pdoc.owner] %}
+    {% include "partials/problem_sidebar.html" %}
+  </div>
+</div>
+{% endblock %}
