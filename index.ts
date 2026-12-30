@@ -101,12 +101,15 @@ export async function apply(ctx: Context) {
         const pid = body.pdoc.pid ?? body.pdoc.docId;
         for (const psdoc of body.psdocs) {
             if (!canViewVoteList(handler.user, psdoc)) continue;
-            urls[String(psdoc.docId)] = handler.url('problem_solution_votes', {
+            const psidKey = String((psdoc as { docId?: ObjectId; _id?: ObjectId }).docId
+                ?? (psdoc as { _id?: ObjectId })._id);
+            urls[psidKey] = handler.url('problem_solution_votes', {
                 pid,
-                psid: psdoc.docId,
+                psid: (psdoc as { docId: ObjectId }).docId ?? (psdoc as { _id: ObjectId })._id,
             });
         }
         body.solution_vote_list_urls = urls;
+        handler.UiContext.solution_vote_list_urls = urls;
     });
 
     ctx.i18n.load('zh', {
